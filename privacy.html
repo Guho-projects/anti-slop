@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-ui-lang="en" data-title-ru="Политика конфиденциальности — Anti-Slop" data-title-en="Privacy Policy — Anti-Slop">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Anti-Slop</title>
+  <meta name="description" content="Privacy Policy of the Anti-Slop Chrome extension: what data is stored locally, what is sent to the server and how to delete it.">
+  <meta name="theme-color" content="#0d0e11">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('antislop-lang'); } catch (e) { saved = null; }
+      var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+      var base = String(nav).toLowerCase().split('-')[0];
+      var lang = saved === 'ru' || saved === 'en' ? saved : (['ru', 'uk', 'be', 'kk'].indexOf(base) !== -1 ? 'ru' : 'en');
+      document.documentElement.setAttribute('data-ui-lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Anti-Slop">ANTI<span class="brand__dash">-</span>SLOP</a>
+      <div class="site-header__actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-switch__btn" data-set-lang="ru">RU</button>
+          <button type="button" class="lang-switch__btn" data-set-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal">
+    <div class="container container--narrow">
+      <a class="legal__back" href="index.html">
+        <span aria-hidden="true">←</span>
+        <span data-lang="ru">На главную</span><span data-lang="en">Back to home</span>
+      </a>
+
+      <h1>
+        <span data-lang="ru">Политика конфиденциальности</span>
+        <span data-lang="en">Privacy Policy</span>
+      </h1>
+      <p class="legal__meta">
+        <span data-lang="ru">Последнее обновление: 28.11.2026</span>
+        <span data-lang="en">Last updated: November 28, 2026</span>
+      </p>
+
+      <div class="legal__intro">
+        <p data-lang="ru">Anti-Slop — расширение для Google Chrome, которое скрывает на YouTube контент, сгенерированный нейросетями. Эта страница простым языком объясняет, какие данные расширение использует, где они хранятся и как их удалить. Расширение работает только на сайте youtube.com.</p>
+        <p data-lang="en">Anti-Slop is a Google Chrome extension that hides AI-generated content on YouTube. This page explains in plain language which data the extension uses, where it is stored and how to delete it. The extension only runs on youtube.com.</p>
+      </div>
+
+      <section class="legal__section">
+        <h2><span class="legal__num">01</span><span data-lang="ru">Какие данные мы не собираем</span><span data-lang="en">Data we do not collect</span></h2>
+        <div data-lang="ru">
+          <ul>
+            <li>Историю просмотров YouTube и список видео, которые вы открывали.</li>
+            <li>Историю браузера, закладки и открытые вкладки.</li>
+            <li>Файлы cookie, пароли и данные автозаполнения.</li>
+            <li>Содержимое ваших переписок, комментариев и сообщений.</li>
+            <li>Любые данные с других сайтов: расширение запускается только на <code>youtube.com</code>.</li>
+          </ul>
+          <p>Чтобы решить, что скрыть, расширение читает на странице YouTube названия видео, имена каналов и служебные метки (например, метку YouTube «ИИ»). Эта проверка выполняется прямо в вашем браузере, и эти данные никуда не отправляются.</p>
+        </div>
+        <div data-lang="en">
+          <ul>
+            <li>Your YouTube watch history or the list of videos you opened.</li>
+            <li>Your browsing history, bookmarks or open tabs.</li>
+            <li>Cookies, passwords or autofill data.</li>
+            <li>The content of your messages, comments or conversations.</li>
+            <li>Any data from other websites: the extension only runs on <code>youtube.com</code>.</li>
+          </ul>
+          <p>To decide what to hide, the extension reads video titles, channel names and service labels (such as YouTube’s “AI” label) on the YouTube page. This check happens entirely inside your browser, and this data is not sent anywhere.</p>
+        </div>
+      </section>
+
+      <section class="legal__section">
+        <h2><span class="legal__num">02</span><span data-lang="ru">Что хранится на вашем устройстве</span><span data-lang="en">What is stored on your device</span></h2>
+        <div data-lang="ru">
+          <p>В локальном хранилище браузера <code>chrome.storage.local</code> хранятся:</p>
+          <ul>
+            <li>настройки фильтров: главный переключатель защиты, скрытие Shorts, фильтр метки YouTube «ИИ», включённые категории, Стерильный режим и режим «Рентген»;</li>
+            <li>выбранные темы и ваши собственные стоп-слова;</li>
+            <li>локальная копия общей базы ИИ-каналов, которая обновляется примерно раз в 3 часа;</li>
+            <li>счётчик скрытых роликов и сэкономленного времени;</li>
+            <li>язык интерфейса;</li>
+            <li>если вы вошли в аккаунт — токен сеанса, чтобы не вводить данные заново.</li>
+          </ul>
+          <p>Эти данные не покидают ваш браузер, кроме случаев, описанных в разделе 3: например, у PRO-пользователей копия настроек категорий, Стерильного режима и «Рентгена» дополнительно сохраняется в аккаунте. Удаление расширения полностью стирает локальные данные.</p>
+        </div>
+        <div data-lang="en">
+          <p>The browser’s local storage, <code>chrome.storage.local</code>, keeps:</p>
+          <ul>
+            <li>filter settings: the main protection switch, Shorts blocking, the YouTube “AI” label filter, enabled categories, Strict Mode and X-Ray mode;</li>
+            <li>your selected topics and custom keywords;</li>
+            <li>a local copy of the shared AI channel database, refreshed about every 3 hours;</li>
+            <li>the counter of hidden videos and time saved;</li>
+            <li>your interface language;</li>
+            <li>if you are signed in, a session token so you don’t have to sign in again.</li>
+          </ul>
+          <p>This data does not leave your browser except as described in section 3: for example, PRO users also have a copy of their category, Strict Mode and X-Ray settings saved to their account. Uninstalling the extension erases the local data completely.</p>
+        </div>
+      </section>
+
+      <section class="legal__section">
+        <h2><span class="legal__num">03</span><span data-lang="ru">Что передаётся на сервер и когда</span><span data-lang="en">What is sent to the server, and when</span></h2>
+        <div data-lang="ru">
+          <p>Сервер расширения работает на платформе Supabase. Данные попадают туда только в ответ на ваши действия.</p>
+          <ul>
+            <li><strong>Без входа в аккаунт</strong> персональные данные на сервер не отправляются. Расширение только читает общую публичную базу ИИ-каналов. Как и при любом веб-запросе, инфраструктура хостинга может технически фиксировать IP-адрес в служебных журналах; мы не используем его, чтобы вас идентифицировать.</li>
+            <li><strong>Если вы добровольно вошли через Google</strong>, сохраняются ваш email и идентификатор аккаунта. Они нужны для защиты от накрутки жалоб, учёта репутации (опыт и страйки), статуса тарифа и облачной синхронизации личных чёрного и белого списков.</li>
+            <li><strong>Если у вас активен PRO</strong>, в аккаунте также сохраняются настройки категорий, Стерильного режима и режима «Рентген», чтобы они синхронизировались между вашими устройствами. Выбранные темы, стоп-слова и остальные переключатели остаются только на устройстве.</li>
+            <li><strong>При отправке жалобы</strong> сохраняются ID видео или канала, его название, выбранные категории и то, откуда отправлена жалоба (обычное видео или Shorts).</li>
+            <li><strong>Если вы добровольно привязали Telegram-бота</strong>, сохраняются ваш числовой <code>telegram_id</code> и username. Они нужны для доступа к голосованию по жалобам и к профилю в боте.</li>
+            <li><strong>Если вы добровольно отправляете сообщение о баге или идею через Telegram-бота</strong>, на сервере сохраняются текст обращения, ваш <code>telegram_id</code> и username — они нужны для обработки запроса, ответа вам и защиты от спама (лимитов и блокировок).</li>
+          </ul>
+        </div>
+        <div data-lang="en">
+          <p>The extension’s server runs on Supabase. Data only reaches it in response to your actions.</p>
+          <ul>
+            <li><strong>If you don’t sign in</strong>, no personal data is sent to the server. The extension only reads the shared public database of AI channels. As with any web request, the hosting infrastructure may technically record an IP address in service logs; we do not use it to identify you.</li>
+            <li><strong>If you choose to sign in with Google</strong>, your email and account ID are stored. They are used to prevent report abuse, track reputation (XP and strikes), manage your plan status and sync your personal blacklist and whitelist across devices.</li>
+            <li><strong>If you have PRO active</strong>, your category, Strict Mode and X-Ray settings are also saved to your account so they sync across your devices. Your selected topics, custom keywords and other switches stay on your device only.</li>
+            <li><strong>When you submit a report</strong>, the video or channel ID, its title, the categories you selected and where the report came from (a regular video or Shorts) are stored.</li>
+            <li><strong>If you choose to link the Telegram bot</strong>, your numeric <code>telegram_id</code> and username are stored. They give you access to voting on reports and to your profile in the bot.</li>
+            <li><strong>If you voluntarily submit a bug report or feature idea via our Telegram bot</strong>, your message text, <code>telegram_id</code>, and username are stored on the server to process your request, reply to you, and enforce anti-spam limits.</li>
+          </ul>
+          <p class="legal__note">The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+        </div>
+        <p class="legal__note" data-lang="ru">Использование информации, полученной через API Google, соответствует Правилам использования пользовательских данных Chrome Web Store, включая требования об ограниченном использовании (Limited Use).</p>
+      </section>
+
+      <section class="legal__section">
+        <h2><span class="legal__num">04</span><span data-lang="ru">Третьи лица и реклама</span><span data-lang="en">Third parties and advertising</span></h2>
+        <div data-lang="ru">
+          <ul>
+            <li>Мы никогда не продаём ваши данные.</li>
+            <li>Мы не передаём данные рекламным сетям и не показываем рекламу.</li>
+            <li>Мы не используем ваши данные для обучения моделей ИИ.</li>
+            <li>Мы не видим и не храним данные банковских карт: при оплате PRO платежи обрабатывают сторонние платёжные сервисы.</li>
+            <li>Данные обрабатываются только инфраструктурой, без которой расширение не работает: Supabase (база данных и вход через Google) и Telegram Bot API (модерация жалоб и бот).</li>
+          </ul>
+        </div>
+        <div data-lang="en">
+          <ul>
+            <li>We never sell your data.</li>
+            <li>We do not share data with advertising networks and we do not show ads.</li>
+            <li>We do not use your data to train AI models.</li>
+            <li>We never see or store your card details: PRO payments are processed by third-party payment providers.</li>
+            <li>Data is processed only by the infrastructure the extension needs to work: Supabase (database and Google sign-in) and the Telegram Bot API (report moderation and the bot).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="legal__section">
+        <h2><span class="legal__num">05</span><span data-lang="ru">Удаление данных и контакты</span><span data-lang="en">Data deletion and contact</span></h2>
+        <div data-lang="ru">
+          <p>Вы можете в любой момент запросить полное удаление аккаунта: email, личных списков, сохранённых настроек PRO, истории жалоб, отправленных обращений в поддержку и привязки Telegram. Напишите нам на <a href="#" data-link="email"></a> с адреса, которым входили, — мы удалим данные и подтвердим это ответным письмом.</p>
+          <p>Локальные данные удаляются вместе с расширением. Выйти из аккаунта можно в любой момент в меню расширения.</p>
+          <p>Если мы изменим эту политику, новая версия появится на этой странице с новой датой обновления.</p>
+        </div>
+        <div data-lang="en">
+          <p>You can request full deletion of your account at any time, including your email, personal lists, saved PRO settings, report history, feedback messages sent to support and Telegram link. Email us at <a href="#" data-link="email"></a> from the address you signed in with, and we will delete your data and confirm by reply.</p>
+          <p>Local data is removed together with the extension. You can sign out at any time from the extension popup.</p>
+          <p>If we change this policy, the new version will appear on this page with a new update date.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="brand">ANTI<span class="brand__dash">-</span>SLOP</span>
+        <span class="site-footer__copy">© 2026 Anti-Slop</span>
+      </div>
+      <nav class="site-footer__links" aria-label="Footer">
+        <a href="index.html"><span data-lang="ru">Главная</span><span data-lang="en">Home</span></a>
+        <a href="#" data-link="telegram" target="_blank" rel="noopener">Telegram</a>
+        <a href="#" data-link="email"></a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

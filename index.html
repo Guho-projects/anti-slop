@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" data-ui-lang="en" data-title-ru="Anti-Slop — фильтр ИИ-слопа для YouTube" data-title-en="Anti-Slop — AI slop filter for YouTube">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anti-Slop — AI slop filter for YouTube</title>
+  <meta name="description" content="Anti-Slop is a Chrome extension that hides AI-generated slop on YouTube using a shared moderated database, YouTube's own AI label and one-click Shorts blocking.">
+  <meta name="theme-color" content="#0d0e11">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('antislop-lang'); } catch (e) { saved = null; }
+      var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+      var base = String(nav).toLowerCase().split('-')[0];
+      var lang = saved === 'ru' || saved === 'en' ? saved : (['ru', 'uk', 'be', 'kk'].indexOf(base) !== -1 ? 'ru' : 'en');
+      document.documentElement.setAttribute('data-ui-lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Kalam:wght@400&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Anti-Slop">ANTI<span class="brand__dash">-</span>SLOP</a>
+      <div class="site-header__actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-switch__btn" data-set-lang="ru">RU</button>
+          <button type="button" class="lang-switch__btn" data-set-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span data-lang="ru">Расширение Chrome · YouTube</span><span data-lang="en">Chrome extension · YouTube</span></p>
+          <h1 class="hero__title">
+            <span data-lang="ru">Очисти YouTube от <span class="nowrap">ИИ-слопа</span></span>
+            <span data-lang="en">Clean YouTube from <span class="nowrap">AI Slop</span></span>
+          </h1>
+          <p class="hero__lead">
+            <span data-lang="ru">Общая база ИИ-каналов, которую проверяют модераторы и сообщество. Локальный фильтр по метке YouTube «ИИ». Скрытие всех Shorts в один клик.</span>
+            <span data-lang="en">A shared database of AI channels checked by moderators and the community. A local filter for YouTube’s own “AI” label. All Shorts hidden in one click.</span>
+          </p>
+
+          <div class="hero__actions" id="install">
+            <a class="btn btn--primary btn--lg" href="#install" data-link="store">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-lang="ru">Установить в Chrome</span><span data-lang="en">Add to Chrome</span>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#how">
+              <span data-lang="ru">Как это работает</span><span data-lang="en">How it works</span>
+            </a>
+          </div>
+
+          <p class="hero__note">
+            <span data-lang="ru">Базовая защита и скрытие Shorts работают сразу после установки, без аккаунта. Вход через Google нужен только для отправки жалоб и синхронизации личных списков.</span>
+            <span data-lang="en">Core filtering and Shorts blocking work right out of the box with no account. Google sign-in is only needed to submit reports and sync personal lists.</span>
+          </p>
+
+          <nav class="hero__links" aria-label="Sections">
+            <a href="#features"><span data-lang="ru">Возможности</span><span data-lang="en">Features</span></a>
+            <a href="#pricing"><span data-lang="ru">Тарифы</span><span data-lang="en">Pricing</span></a>
+            <a href="#faq"><span data-lang="ru">Вопросы</span><span data-lang="en">FAQ</span></a>
+          </nav>
+        </div>
+
+        <div class="hero__visual">
+          <div class="logo-mark" role="img" aria-label="Anti AI Slop">
+            <span class="logo-mark__hand">ANTI</span>
+            <span class="logo-mark__heavy">AI</span>
+            <span class="logo-mark__hand">SLOP</span>
+          </div>
+
+          <div class="stats-card" data-stats>
+            <div class="stats-card__item">
+              <span class="stats-card__value" data-stat="hiddenVideos">0</span>
+              <span class="stats-card__label"><span data-lang="ru">Скрыто ИИ-видео</span><span data-lang="en">AI videos hidden</span></span>
+            </div>
+            <div class="stats-card__item">
+              <span class="stats-card__value" data-stat="bannedChannels">0</span>
+              <span class="stats-card__label"><span data-lang="ru">Забанено каналов</span><span data-lang="en">Channels banned</span></span>
+            </div>
+            <div class="stats-card__item">
+              <span class="stats-card__value stats-card__value--green" data-stat="verifiedHumans">0</span>
+              <span class="stats-card__label"><span data-lang="ru">Живых авторов под защитой</span><span data-lang="en">Human creators protected</span></span>
+            </div>
+            <p class="stats-card__status" data-stats-status hidden>
+              <span class="stats-card__dot"></span>
+              <span data-lang="ru">данные из общей базы</span><span data-lang="en">live from the shared database</span>
+            </p>
+          </div>
+
+          <p class="hero__offer">
+            <span class="hero__offer-tag">EARLY ADOPTER</span>
+            <span data-lang="ru">Первые 500 пользователей получают PRO навсегда бесплатно</span>
+            <span data-lang="en">The first 500 users get Lifetime PRO for free</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="screens">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title"><span data-lang="ru">Как это выглядит</span><span data-lang="en">What it looks like</span></h2>
+          <p class="section-lead">
+            <span data-lang="ru">Всё на этих экранах работает бесплатно, без аккаунта.</span>
+            <span data-lang="en">Everything on these screens is free and works without an account.</span>
+          </p>
+        </div>
+        <div class="shots">
+          <div class="shots__row">
+          <figure class="shot is-loading" data-shot="screen-1">
+            <button type="button" class="shot__frame shot__open" data-aria-ru="Открыть скриншот целиком" data-aria-en="Open full-size screenshot">
+              <img class="shot__img" alt="" hidden>
+              <span class="shot__placeholder" hidden><span class="shot__placeholder-icon" aria-hidden="true">▢</span><code class="shot__file">images/screen-1-en.png</code></span>
+              <span class="shot__zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <span data-lang="ru">Защита ленты YouTube и зелёные метки живых авторов</span>
+              <span data-lang="en">YouTube feed protection and Verified Human badges</span>
+            </figcaption>
+          </figure>
+          <figure class="shot is-loading" data-shot="screen-2">
+            <button type="button" class="shot__frame shot__open" data-aria-ru="Открыть скриншот целиком" data-aria-en="Open full-size screenshot">
+              <img class="shot__img" alt="" hidden>
+              <span class="shot__placeholder" hidden><span class="shot__placeholder-icon" aria-hidden="true">▢</span><code class="shot__file">images/screen-2-en.png</code></span>
+              <span class="shot__zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <span data-lang="ru">Мягкая шторка поверх видео с меткой YouTube «ИИ»</span>
+              <span data-lang="en">Soft overlay over videos labeled as AI content by YouTube</span>
+            </figcaption>
+          </figure>
+          </div>
+          <figure class="shot shot--wide">
+            <div class="shot__frame shot__frame--ui">
+              <div class="pp pp--split">
+                <div class="pp-card">
+                  <label class="pp-row">
+                    <span class="pp-row__text">
+                      <span class="pp-row__title"><span data-lang="ru">Защита включена</span><span data-lang="en">Protection enabled</span></span>
+                      <span class="pp-row__hint"><span data-lang="ru">Скрывать ИИ-слоп и показывать бейджи на YouTube</span><span data-lang="en">Hide AI slop and show badges on YouTube</span></span>
+                    </span>
+                    <input type="checkbox" class="pp-switch__input" checked>
+                    <span class="pp-switch" aria-hidden="true"></span>
+                  </label>
+                  <label class="pp-row">
+                    <span class="pp-row__text">
+                      <span class="pp-row__title"><span data-lang="ru">Показывать бейджи у каналов</span><span data-lang="en">Show badges next to channels</span></span>
+                    </span>
+                    <input type="checkbox" class="pp-switch__input" checked>
+                    <span class="pp-switch" aria-hidden="true"></span>
+                  </label>
+                  <label class="pp-row">
+                    <span class="pp-row__text">
+                      <span class="pp-row__title"><span data-lang="ru">Скрывать все Shorts</span><span data-lang="en">Hide all Shorts</span></span>
+                      <span class="pp-row__hint"><span data-lang="ru">Полки Shorts в ленте и поиске, вкладка Shorts</span><span data-lang="en">Hide Shorts from feed, search, and sidebar</span></span>
+                    </span>
+                    <input type="checkbox" class="pp-switch__input" checked>
+                    <span class="pp-switch" aria-hidden="true"></span>
+                  </label>
+                  <label class="pp-row">
+                    <span class="pp-row__text">
+                      <span class="pp-row__title"><span data-lang="ru">Скрывать ролики с меткой «ИИ» от YouTube</span><span data-lang="en">Block videos labeled as AI by YouTube</span></span>
+                    </span>
+                    <input type="checkbox" class="pp-switch__input" checked>
+                    <span class="pp-switch" aria-hidden="true"></span>
+                  </label>
+                </div>
+                <div class="pp-card pp-card--time">
+                  <div class="pp-time__title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-3px;margin-right:6px"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span data-lang="ru">Сэкономлено времени</span><span data-lang="en">Time saved</span></div>
+                  <div class="pp-time__value"><span data-lang="ru">14 ч 26 мин</span><span data-lang="en">14h 26m</span></div>
+                  <div class="pp-time__sub"><span data-lang="ru">В вашей ленте скрыто роликов: 580</span><span data-lang="en">Videos hidden in your feed: 580</span></div>
+                  <div class="pp-time__hint"><span data-lang="ru">оценочно за всё время</span><span data-lang="en">estimated all-time</span></div>
+                </div>
+              </div>
+            </div>
+            <figcaption>
+              <span data-lang="ru">Меню расширения: переключатели защиты, скрытие Shorts и счётчик сэкономленного времени</span>
+              <span data-lang="en">Extension popup: protection toggles, Shorts blocker, and time saved counter</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title"><span data-lang="ru">Что доступно бесплатно</span><span data-lang="en">What you get for free</span></h2>
+          <p class="section-lead">
+            <span data-lang="ru">Бесплатная версия — это полноценная защита, а не пробник. Она работает без регистрации.</span>
+            <span data-lang="en">The free version is real protection, not a teaser. It works without signing up.</span>
+          </p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <span class="tag"><span data-lang="ru">Раз в 3 часа</span><span data-lang="en">Every 3 hours</span></span>
+            <h3><span data-lang="ru">Общая база ИИ-каналов</span><span data-lang="en">Shared AI channel database</span></h3>
+            <p><span data-lang="ru">Список подтверждённых ИИ-каналов обновляется в фоне каждые 3 часа. Ролики скрываются в ленте, поиске и рекомендациях.</span><span data-lang="en">The list of confirmed AI channels refreshes in the background every 3 hours. Videos disappear from your feed, search and recommendations.</span></p>
+          </article>
+          <article class="feature">
+            <span class="tag"><span data-lang="ru">Локально</span><span data-lang="en">Local</span></span>
+            <h3><span data-lang="ru">Фильтр по метке YouTube «ИИ»</span><span data-lang="en">YouTube “AI” label filter</span></h3>
+            <p><span data-lang="ru">Если YouTube сам пометил ролик как ИИ-контент, видео ставится на паузу под мягкой шторкой, а такие Shorts пролистываются. Обычные ролики с «Автодубляжом» не трогаем.</span><span data-lang="en">When YouTube itself labels a video as AI content, it pauses under a soft overlay, and such Shorts are skipped. Regular videos with “Auto-dubbed” are left alone.</span></p>
+          </article>
+          <article class="feature">
+            <span class="tag"><span data-lang="ru">В 1 клик</span><span data-lang="en">1 click</span></span>
+            <h3><span data-lang="ru">Скрытие всех Shorts</span><span data-lang="en">Hide all Shorts</span></h3>
+            <p><span data-lang="ru">Один переключатель убирает полки Shorts, вкладку в меню и Shorts в поиске. Полностью локально, без регистрации.</span><span data-lang="en">One toggle removes Shorts shelves, the sidebar tab and Shorts in search. Fully local, no sign-up.</span></p>
+          </article>
+          <article class="feature">
+            <span class="tag tag--green"><span data-lang="ru">Живые авторы</span><span data-lang="en">Human creators</span></span>
+            <h3><span data-lang="ru">Защита живых авторов</span><span data-lang="en">Human creator protection</span></h3>
+            <p><span data-lang="ru">Мы не баним за ИИ-обложку. Подтверждённые авторы получают зелёную метку, а за ложные жалобы на живых людей начисляются страйки.</span><span data-lang="en">Nobody gets banned for an AI thumbnail. Verified creators get a green badge, and false reports against real people earn strikes.</span></p>
+          </article>
+          <article class="feature">
+            <span class="tag"><span data-lang="ru">Счётчик</span><span data-lang="en">Counter</span></span>
+            <h3><span data-lang="ru">Прозрачный счётчик</span><span data-lang="en">Transparent counter</span></h3>
+            <p><span data-lang="ru">В меню расширения видно, сколько ИИ-роликов уже убрано из вашей ленты и сколько времени это сэкономило.</span><span data-lang="en">The extension popup shows how many AI videos were removed from your feed and how much time that saved.</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title"><span data-lang="ru">Как работает модерация</span><span data-lang="en">How moderation works</span></h2>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num">01</span>
+            <h3><span data-lang="ru">Жалоба на YouTube</span><span data-lang="en">Report on YouTube</span></h3>
+            <p><span data-lang="ru">Нажимаете кнопку под видео или на канале и выбираете категорию.</span><span data-lang="en">Press the button under a video or on a channel and pick a category.</span></p>
+          </li>
+          <li class="step">
+            <span class="step__num">02</span>
+            <h3><span data-lang="ru">Проверка в Telegram</span><span data-lang="en">Review in Telegram</span></h3>
+            <p><span data-lang="ru">Карточка сразу попадает модераторам и сообществу. При массовых репортах работает автофильтр.</span><span data-lang="en">The card goes straight to moderators and the community. An auto-filter kicks in on mass reports.</span></p>
+          </li>
+          <li class="step">
+            <span class="step__num">03</span>
+            <h3><span data-lang="ru">Обновление базы</span><span data-lang="en">Database update</span></h3>
+            <p><span data-lang="ru">Подтверждённый ИИ-канал скрывается у всех пользователей.</span><span data-lang="en">A confirmed AI channel is hidden for every user.</span></p>
+          </li>
+          <li class="step">
+            <span class="step__num">04</span>
+            <h3><span data-lang="ru">Честная репутация</span><span data-lang="en">Fair reputation</span></h3>
+            <p><span data-lang="ru">За точные репорты растут опыт и сила голоса. За ложные жалобы на живых авторов выдаются страйки.</span><span data-lang="en">Accurate reports grow your XP and vote weight. False reports against human creators earn strikes.</span></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title"><span data-lang="ru">Free и PRO</span><span data-lang="en">Free and PRO</span></h2>
+          <p class="section-lead">
+            <span data-lang="ru">PRO добавляет только личные инструменты. На общую базу и силу голоса он не влияет.</span>
+            <span data-lang="en">PRO only adds personal tools. It has no effect on the shared database or vote weight.</span>
+          </p>
+        </div>
+
+        <div class="compare">
+          <div class="plan">
+            <div class="plan__head">
+              <h3>Free</h3>
+              <span class="plan__meta"><span data-lang="ru">навсегда</span><span data-lang="en">forever</span></span>
+            </div>
+            <ul class="checklist">
+              <li><span data-lang="ru">Общая база ИИ-каналов</span><span data-lang="en">Shared AI channel database</span></li>
+              <li><span data-lang="ru">Фильтр метки YouTube «ИИ»</span><span data-lang="en">YouTube “AI” label filter</span></li>
+              <li><span data-lang="ru">Скрытие всех Shorts</span><span data-lang="en">Hide all Shorts</span></li>
+              <li><span data-lang="ru">Защита живых авторов</span><span data-lang="en">Human creator protection</span></li>
+              <li><span data-lang="ru">Прокачка силы голоса за точные жалобы</span><span data-lang="en">Vote weight that grows with accurate reports</span></li>
+            </ul>
+          </div>
+          <div class="plan plan--pro">
+            <div class="plan__head">
+              <h3>PRO</h3>
+              <span class="plan__meta"><span data-lang="ru">5 личных инструментов</span><span data-lang="en">5 personal tools</span></span>
+            </div>
+            <ol class="pro-list">
+              <li>
+                <strong><span data-lang="ru">Гибкий фильтр 7 категорий ИИ</span><span data-lang="en">Flexible filter for 7 AI categories</span></strong>
+                <span data-lang="ru">Выбирайте сами, какие типы ИИ скрывать, а какие оставлять.</span><span data-lang="en">Choose which kinds of AI content to hide and which to keep.</span>
+              </li>
+              <li>
+                <strong><span data-lang="ru">Стерильный режим</span><span data-lang="en">Strict Mode</span></strong>
+                <span data-lang="ru">Скрывает каналы со статусом «Подозрение на ИИ» ещё до финального бана.</span><span data-lang="en">Hides channels marked “Suspected AI” before the final ban.</span>
+              </li>
+              <li>
+                <strong><span data-lang="ru">Режим «Рентген»</span><span data-lang="en">X-Ray Mode</span></strong>
+                <span data-lang="ru">Полупрозрачная карточка с причиной скрытия и просмотром в 1 клик.</span><span data-lang="en">A dimmed card that shows why it was hidden, opened in 1 click.</span>
+              </li>
+              <li>
+                <strong><span data-lang="ru">Личные ЧС и Белый список</span><span data-lang="en">Personal blacklist &amp; whitelist</span></strong>
+                <span data-lang="ru">В 1 клик, с синхронизацией в аккаунте.</span><span data-lang="en">One click, synced to your account.</span>
+              </li>
+              <li>
+                <strong><span data-lang="ru">Фильтр тем и стоп-слов</span><span data-lang="en">Topics &amp; keyword filter</span></strong>
+                <span data-lang="ru">Политика и новости, Крипта и трейдинг, Ставки и казино — и любые свои слова, например спойлеры.</span><span data-lang="en">Politics &amp; News, Crypto &amp; Trading, Betting &amp; Gambling — plus any words of your own, like spoilers.</span>
+              </li>
+            </ol>
+            <button type="button" class="btn btn--ghost plan__demo" data-open-modal="pro-preview">
+              <span data-lang="ru">Посмотреть, как выглядит PRO</span><span data-lang="en">See PRO in action</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="early">
+          <span class="early__tag">EARLY ADOPTER</span>
+          <p>
+            <span data-lang="ru"><strong>Статус Early Adopter:</strong> первые 500 пользователей получают PRO навсегда бесплатно. Для остальных — 7 дней полного доступа бесплатно, без привязки карты.</span>
+            <span data-lang="en"><strong>Early Adopter Status:</strong> the first 500 users get Lifetime PRO for free. Everyone else gets a 7-day full trial, no card required.</span>
+          </p>
+        </div>
+
+        <div class="prices">
+          <div class="price price--featured">
+            <div class="price__head">
+              <span class="price__name"><span data-lang="ru">Годовой</span><span data-lang="en">Annual</span></span>
+              <span class="price__flag"><span data-lang="ru">выгоднее</span><span data-lang="en">best value</span></span>
+            </div>
+            <div class="price__amount">
+              <span data-lang="ru">$0.42<small> / мес</small></span>
+              <span data-lang="en">$0.83<small> / mo</small></span>
+            </div>
+            <p class="price__caption">
+              <span data-lang="ru">Оплата сразу за год — $4.99</span>
+              <span data-lang="en">$9.99 billed once a year</span>
+            </p>
+            <p class="price__callout">
+              <span data-lang="ru">≈ 35 ₽ или 190 ₸ в пересчёте на месяц</span>
+              <span data-lang="en">less than $1/mo — paid annually</span>
+            </p>
+          </div>
+          <div class="price">
+            <div class="price__head">
+              <span class="price__name"><span data-lang="ru">Навсегда</span><span data-lang="en">Lifetime</span></span>
+            </div>
+            <div class="price__amount">
+              <span data-lang="ru">$12.99</span>
+              <span data-lang="en">$24.99</span>
+            </div>
+            <p class="price__caption">
+              <span data-lang="ru">единоразово, доступ навсегда</span>
+              <span data-lang="en">one-time payment, forever</span>
+            </p>
+          </div>
+        </div>
+
+        <p class="guarantee">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-lang="ru">Гарантия возврата 30 дней без лишних вопросов</span>
+          <span data-lang="en">30-day no-questions-asked money-back guarantee</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="community">
+      <div class="container">
+        <div class="community">
+          <div>
+            <h2 class="section-title"><span data-lang="ru">Сообщество в Telegram</span><span data-lang="en">Telegram community</span></h2>
+            <p class="section-lead">
+              <span data-lang="ru">В Telegram проходит проверка жалоб, выходят новости обновлений, и там можно напрямую написать разработчику.</span>
+              <span data-lang="en">Reports are reviewed in Telegram, update news is posted there, and you can message the developer directly.</span>
+            </p>
+          </div>
+          <div class="community__actions">
+            <a class="btn btn--primary btn--lg" href="#" data-link="telegram" target="_blank" rel="noopener">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.2M21 4l-3 16-9-6.8M21 4L9 13.2V19l3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+              <span data-lang="ru">Открыть Telegram</span><span data-lang="en">Open Telegram</span>
+            </a>
+            <div class="community__alt">
+              <a class="community__alt-link" href="https://web.telegram.org/k/#@AntiSlopModBot" target="_blank" rel="noopener noreferrer"><span data-lang="ru">Открыть в Telegram Web</span><span data-lang="en">Open in Telegram Web</span></a>
+              <span class="community__alt-sep" aria-hidden="true">·</span>
+              <button type="button" class="community__alt-link community__copy" data-copy-telegram data-aria-ru="Скопировать ник бота" data-aria-en="Copy bot username"><span data-tg-username>@AntiSlopModBot</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <h2 class="section-title"><span data-lang="ru">Частые вопросы</span><span data-lang="en">FAQ</span></h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>
+              <span data-lang="ru">Нужно ли регистрироваться, чтобы расширение заработало?</span>
+              <span data-lang="en">Do I need to sign up for the extension to work?</span>
+            </summary>
+            <div class="faq__body">
+              <p data-lang="ru">Нет. Установили — и всё работает: общая база ИИ-каналов, фильтр по метке YouTube «ИИ» и скрытие Shorts. Аккаунт Google понадобится, только если захотите сами отправлять жалобы или синхронизировать личные списки между устройствами.</p>
+              <p data-lang="en">No. Install it and it just works: the shared AI channel database, the YouTube “AI” label filter and Shorts blocking. You only need a Google account if you want to send reports yourself or sync personal lists between devices.</p>
+            </div>
+          </details>
+          <details class="faq__item">
+            <summary>
+              <span data-lang="ru">Вы читаете мою историю просмотров YouTube?</span>
+              <span data-lang="en">Do you read my YouTube watch history?</span>
+            </summary>
+            <div class="faq__body">
+              <p data-lang="ru">Нет. Расширение смотрит на карточки видео прямо на странице у вас в браузере, а настройки фильтров и стоп-слова хранятся на вашем устройстве. Что вы смотрите, никуда не отправляется. Если вы вошли в аккаунт, на сервер уходят только жалобы, которые вы сами отправили, и личные ЧС/БС, а у PRO-пользователей ещё настройки категорий, Стерильного режима и «Рентгена» — для синхронизации между устройствами.</p>
+              <p data-lang="en">No. The extension looks at video cards right on the page inside your browser, and your filter settings and keywords are stored on your device. What you watch is never sent anywhere. If you are signed in, only the reports you send yourself and your personal blacklist and whitelist reach the server — plus, for PRO users, your category, Strict Mode and X-Ray settings, so they sync across your devices.</p>
+            </div>
+          </details>
+          <details class="faq__item">
+            <summary>
+              <span data-lang="ru">Баните ли вы живых блогеров, если они сделали обложку в нейросети или используют автодубляж?</span>
+              <span data-lang="en">Do you ban real creators for an AI thumbnail or auto-dubbing?</span>
+            </summary>
+            <div class="faq__body">
+              <p data-lang="ru">Нет. ИИ-обложка или автоматический перевод голоса — не повод для бана. Мы скрываем каналы, где сам контент целиком сгенерирован нейросетью. Живых авторов модераторы отмечают зелёной меткой, а за ложные жалобы на них начисляются страйки.</p>
+              <p data-lang="en">No. An AI thumbnail or automatic voice translation is not a reason to ban anyone. We hide channels whose content is generated by AI end to end. Moderators mark real creators with a green badge, and false reports against them earn strikes.</p>
+            </div>
+          </details>
+          <details class="faq__item">
+            <summary>
+              <span data-lang="ru">Как получить PRO навсегда бесплатно (Early Adopter)?</span>
+              <span data-lang="en">How do I get Lifetime PRO for free (Early Adopter)?</span>
+            </summary>
+            <div class="faq__body">
+              <p data-lang="ru">Установите расширение и войдите через Google в его меню. Если вы попали в первые 500 пользователей, вы получаете статус Early Adopter автоматически — PRO остаётся с вами навсегда. Если места уже закончились, после входа в аккаунт Google вы всё равно получите 7 дней PRO бесплатно, без привязки карты.</p>
+              <p data-lang="en">Install the extension and sign in with Google from its popup. If you are among the first 500 users, you get Early Adopter status automatically, with Lifetime PRO included. If the spots are gone, you still get 7 days of PRO free after signing in with Google, no card required.</p>
+            </div>
+          </details>
+          <details class="faq__item">
+            <summary>
+              <span data-lang="ru">Можно ли купить усиление голоса, чтобы банить каналы быстрее?</span>
+              <span data-lang="en">Can I buy extra vote weight to ban channels faster?</span>
+            </summary>
+            <div class="faq__body">
+              <p data-lang="ru">Нет. Сила голоса растёт только за точные репорты, которые подтвердили модераторы и сообщество. PRO даёт исключительно личные фильтры для вашей ленты и никак не влияет на общую базу.</p>
+              <p data-lang="en">No. Vote weight only grows with accurate reports confirmed by moderators and the community. PRO gives you personal filters for your own feed and has no effect on the shared database.</p>
+            </div>
+          </details>
+          <details class="faq__item">
+            <summary>
+              <span data-lang="ru">Как работает возврат денег в течение 30 дней?</span>
+              <span data-lang="en">How does the 30-day refund work?</span>
+            </summary>
+            <div class="faq__body">
+              <p data-lang="ru">Если PRO не подошёл, напишите нам на почту в течение 30 дней после оплаты. Объяснять причину не нужно — мы вернём деньги, а аккаунт вернётся на бесплатную версию со всей базовой защитой.</p>
+              <p data-lang="en">If PRO isn’t for you, email us within 30 days of payment. No need to explain why: we refund you, and your account goes back to the free version with all the core protection.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="brand">ANTI<span class="brand__dash">-</span>SLOP</span>
+        <span class="site-footer__copy">© 2026 Anti-Slop</span>
+      </div>
+      <nav class="site-footer__links" aria-label="Footer">
+        <a href="#" data-link="telegram" target="_blank" rel="noopener">Telegram</a>
+        <a href="privacy.html"><span data-lang="ru">Политика конфиденциальности</span><span data-lang="en">Privacy Policy</span></a>
+        <a href="#" data-link="email"></a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="modal" id="pro-preview" hidden role="dialog" aria-modal="true" aria-labelledby="pro-preview-title">
+    <div class="modal__panel">
+      <div class="modal__head">
+        <h2 class="modal__title" id="pro-preview-title"><span data-lang="ru">Как выглядит PRO</span><span data-lang="en">PRO in action</span></h2>
+        <button type="button" class="modal__close" data-close-modal data-aria-ru="Закрыть" data-aria-en="Close">×</button>
+      </div>
+      <div class="modal__body">
+        <p class="modal__lead">
+          <span data-lang="ru">Пять личных инструментов. Переключатели можно пощёлкать — это живая копия интерфейса расширения.</span>
+          <span data-lang="en">Five personal tools. The switches are clickable — this is a live copy of the extension interface.</span>
+        </p>
+        <div class="pp pp--modal">
+          <section class="pro-demo">
+            <h3 class="pro-demo__title"><span class="pro-demo__num">01</span><span data-lang="ru">Гибкий фильтр 7 категорий ИИ</span><span data-lang="en">Flexible filter for 7 AI categories</span></h3>
+            <div class="pp-card">
+              <div class="pp-label"><span data-lang="ru">Скрывать категории</span><span data-lang="en">Hide categories</span></div>
+                <label class="pp-row">
+                  <span class="pp-row__text">
+                    <span class="pp-row__title"><span data-lang="ru">ИИ-озвучка (голос робота)</span><span data-lang="en">AI Voiceover (TTS)</span></span>
+                  </span>
+                  <input type="checkbox" class="pp-switch__input" checked>
+                  <span class="pp-switch" aria-hidden="true"></span>
+                </label>
+                <label class="pp-row">
+                  <span class="pp-row__text">
+                    <span class="pp-row__title"><span data-lang="ru">ИИ-видео / ИИ-анимация</span><span data-lang="en">AI Video &amp; Visuals</span></span>
+                  </span>
+                  <input type="checkbox" class="pp-switch__input" checked>
+                  <span class="pp-switch" aria-hidden="true"></span>
+                </label>
+                <label class="pp-row">
+                  <span class="pp-row__text">
+                    <span class="pp-row__title"><span data-lang="ru">ИИ-аватар / Дипфейк</span><span data-lang="en">AI Avatars &amp; Deepfakes</span></span>
+                  </span>
+                  <input type="checkbox" class="pp-switch__input" checked>
+                  <span class="pp-switch" aria-hidden="true"></span>
+                </label>
+                <label class="pp-row">
+                  <span class="pp-row__text">
+                    <span class="pp-row__title"><span data-lang="ru">ИИ-текст / Псевдонаука / Фейки</span><span data-lang="en">AI Scripts &amp; Fake Facts</span></span>
+                  </span>
+                  <input type="checkbox" class="pp-switch__input" checked>
+                  <span class="pp-switch" aria-hidden="true"></span>
+                </label>
+                <label class="pp-row">
+                  <span class="pp-row__text">
+                    <span class="pp-row__title"><span data-lang="ru">Фейковый трейлер / Кликбейт</span><span data-lang="en">Fake Trailers &amp; Clickbait</span></span>
+                  </span>
+                  <input type="checkbox" class="pp-switch__input" checked>
+                  <span class="pp-switch" aria-hidden="true"></span>
+                </label>
+                <label class="pp-row">
+                  <span class="pp-row__text">
+                    <span class="pp-row__title"><span data-lang="ru">Детский брейнрот / Мем-слоп</span><span data-lang="en">Kids Brainrot &amp; Meme Slop</span></span>
+                  </span>
+                  <input type="checkbox" class="pp-switch__input" checked>
+                  <span class="pp-switch" aria-hidden="true"></span>
+                </label>
+                <label class="pp-row">
+                  <span class="pp-row__text">
+                    <span class="pp-row__title"><span data-lang="ru">ИИ-музыка / Нейрокавер</span><span data-lang="en">AI Music &amp; Covers</span></span>
+                  </span>
+                  <input type="checkbox" class="pp-switch__input">
+                  <span class="pp-switch" aria-hidden="true"></span>
+                </label>
+            </div>
+          </section>
+          <section class="pro-demo">
+            <h3 class="pro-demo__title"><span class="pro-demo__num">02</span><span data-lang="ru">Стерильный режим</span><span data-lang="en">Strict Mode</span></h3>
+            <div class="pp-card">
+                <label class="pp-row">
+                  <span class="pp-row__text">
+                    <span class="pp-row__title"><span data-lang="ru">Стерильный режим (скрывать Подозрительные)</span><span data-lang="en">Strict Mode</span></span>
+                    <span class="pp-row__hint"><span data-lang="ru">Скрывает ещё и каналы с пометкой «Подозрение на ИИ»</span><span data-lang="en">Also hides channels marked “Suspected AI”</span></span>
+                  </span>
+                  <input type="checkbox" class="pp-switch__input" checked>
+                  <span class="pp-switch" aria-hidden="true"></span>
+                </label>
+            </div>
+          </section>
+          <section class="pro-demo">
+            <h3 class="pro-demo__title"><span class="pro-demo__num">03</span><span data-lang="ru">Фильтр тем и стоп-слов</span><span data-lang="en">Topics &amp; keyword filter</span></h3>
+            <div class="pp-card">
+              <div class="pp-title"><span data-lang="ru">Фильтр тем и стоп-слов</span><span data-lang="en">Topics &amp; Keyword Filter</span></div>
+              <div class="pp-hint"><span data-lang="ru">Скрывать ролики на выбранные темы или с вашими словами</span><span data-lang="en">Hide videos matching selected topics or custom keywords</span></div>
+                <label class="pp-row">
+                  <span class="pp-row__text">
+                    <span class="pp-row__title"><span data-lang="ru">Политика и новости</span><span data-lang="en">Politics &amp; News</span></span>
+                  </span>
+                  <input type="checkbox" class="pp-switch__input" checked>
+                  <span class="pp-switch" aria-hidden="true"></span>
+                </label>
+                <label class="pp-row">
+                  <span class="pp-row__text">
+                    <span class="pp-row__title"><span data-lang="ru">Крипта и трейдинг</span><span data-lang="en">Crypto &amp; Trading</span></span>
+                  </span>
+                  <input type="checkbox" class="pp-switch__input" checked>
+                  <span class="pp-switch" aria-hidden="true"></span>
+                </label>
+                <label class="pp-row">
+                  <span class="pp-row__text">
+                    <span class="pp-row__title"><span data-lang="ru">Ставки и казино</span><span data-lang="en">Betting &amp; Gambling</span></span>
+                  </span>
+                  <input type="checkbox" class="pp-switch__input">
+                  <span class="pp-switch" aria-hidden="true"></span>
+                </label>
+              <div class="pp-label"><span data-lang="ru">Свои стоп-слова</span><span data-lang="en">Custom keywords</span></div>
+              <form class="pp-kw" data-kw-form autocomplete="off">
+                <input type="text" class="pp-kw__input" maxlength="40" data-ph-ru="спойлер, финал сезона" data-ph-en="spoiler, season finale" data-aria-ru="Стоп-слово" data-aria-en="Keyword">
+                <button type="submit" class="pp-kw__add"><span data-lang="ru">Добавить</span><span data-lang="en">Add</span></button>
+              </form>
+              <ul class="pp-chips" data-kw-list>
+                <li class="pp-chip"><span><span data-lang="ru">спойлер</span><span data-lang="en">spoiler</span></span><button type="button" class="pp-chip__del" data-aria-ru="Удалить" data-aria-en="Remove">×</button></li>
+                <li class="pp-chip"><span><span data-lang="ru">финал сезона</span><span data-lang="en">season finale</span></span><button type="button" class="pp-chip__del" data-aria-ru="Удалить" data-aria-en="Remove">×</button></li>
+              </ul>
+            </div>
+          </section>
+          <section class="pro-demo">
+            <h3 class="pro-demo__title"><span class="pro-demo__num">04</span><span data-lang="ru">Личные ЧС и Белый список</span><span data-lang="en">Personal blacklist &amp; whitelist</span></h3>
+            <div class="pp-card" data-lists>
+              <div class="pp-lists__head">
+                <span class="pp-title"><span data-lang="ru">Личные списки</span><span data-lang="en">Personal lists</span></span>
+                <span class="pp-lists__counts"><span data-lang="ru">ЧС: <b data-count="black">2</b> · БС: <b data-count="white">1</b></span><span data-lang="en">Blocked: <b data-count="black">2</b> · Allowed: <b data-count="white">1</b></span></span>
+              </div>
+              <div class="pp-lists__grid">
+                <div>
+                  <div class="pp-label"><span data-lang="ru">Чёрный список</span><span data-lang="en">Blacklist</span></div>
+                  <ul class="pp-list" data-list="black">
+                  <li class="pp-list__item" data-list-item><span class="pp-list__name">Daily AI Facts</span><span class="pp-list__id">@dailyaifacts</span><button type="button" class="pp-list__del" data-aria-ru="Удалить" data-aria-en="Remove">×</button></li>
+                  <li class="pp-list__item" data-list-item><span class="pp-list__name">Shorts Factory 24/7</span><span class="pp-list__id">@shortsfactory247</span><button type="button" class="pp-list__del" data-aria-ru="Удалить" data-aria-en="Remove">×</button></li>
+                  </ul>
+                </div>
+                <div>
+                  <div class="pp-label"><span data-lang="ru">Белый список</span><span data-lang="en">Whitelist</span></div>
+                  <ul class="pp-list" data-list="white">
+                  <li class="pp-list__item" data-list-item><span class="pp-list__name">Real Kitchen</span><span class="pp-list__id">@realkitchen</span><button type="button" class="pp-list__del" data-aria-ru="Удалить" data-aria-en="Remove">×</button></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="pp-hint pp-hint--end"><span data-lang="ru">Каналы добавляются кнопками на YouTube в 1 клик.</span><span data-lang="en">Channels are added with one click right on YouTube.</span></div>
+            </div>
+          </section>
+          <section class="pro-demo">
+            <h3 class="pro-demo__title"><span class="pro-demo__num">05</span><span data-lang="ru">Режим «Рентген» в ленте YouTube</span><span data-lang="en">X-Ray Mode in your YouTube feed</span></h3>
+            <div class="pp-card">
+                <label class="pp-row">
+                  <span class="pp-row__text">
+                    <span class="pp-row__title"><span data-lang="ru">Режим «Рентген»</span><span data-lang="en">X-Ray Mode</span></span>
+                    <span class="pp-row__hint"><span data-lang="ru">Вместо удаления — затемнённая карточка с причиной</span><span data-lang="en">Show a dimmed card with the reason instead of hiding videos</span></span>
+                  </span>
+                  <input type="checkbox" class="pp-switch__input" checked>
+                  <span class="pp-switch" aria-hidden="true"></span>
+                </label>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" class="lightbox__close" data-close-lightbox data-aria-ru="Закрыть" data-aria-en="Close">×</button>
+    <img class="lightbox__img" alt="">
+  </div>
+</body>
+</html>
