@@ -1,7 +1,7 @@
 const CONFIG = {
   SUPABASE_URL: "https://liztgdlqdfsmrftpttlm.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_58QQntYqLT5zPwMau5_4hQ_oDIDpYsy",
-  CHROME_STORE_URL: "",
+  CHROME_STORE_URL: "https://chromewebstore.google.com/detail/miolhmmlbdcimdcmmbokkkkccigkfgge",
   TELEGRAM_URL: "https://t.me/AntiSlopModBot",
   SUPPORT_EMAIL: "antislop.ext@gmail.com",
   TELEGRAM_USERNAME: "AntiSlopModBot",
