@@ -48,8 +48,8 @@
         <span data-lang="en">Privacy Policy</span>
       </h1>
       <p class="legal__meta">
-        <span data-lang="ru">Последнее обновление: 28.11.2026</span>
-        <span data-lang="en">Last updated: November 28, 2026</span>
+        <span data-lang="ru">Последнее обновление: 5 декабря 2026</span>
+        <span data-lang="en">Last updated: December 5, 2026</span>
       </p>
 
       <div class="legal__intro">
@@ -60,24 +60,30 @@
       <section class="legal__section">
         <h2><span class="legal__num">01</span><span data-lang="ru">Какие данные мы не собираем</span><span data-lang="en">Data we do not collect</span></h2>
         <div data-lang="ru">
+          <p>Расширение не собирает персональные данные и данные аутентификации. Входа через Google нет, и профиль никак не связан с вашим аккаунтом Google. Мы не собираем:</p>
           <ul>
-            <li>Историю просмотров YouTube и список видео, которые вы открывали.</li>
-            <li>Историю браузера, закладки и открытые вкладки.</li>
-            <li>Файлы cookie, пароли и данные автозаполнения.</li>
-            <li>Содержимое ваших переписок, комментариев и сообщений.</li>
-            <li>Любые данные с других сайтов: расширение запускается только на <code>youtube.com</code>.</li>
+            <li>имя, адрес электронной почты, номер телефона и любые другие персональные данные;</li>
+            <li>пароли, учётные данные и токены сторонних сервисов, в том числе Google;</li>
+            <li>историю просмотров YouTube и список видео, которые вы открывали;</li>
+            <li>историю браузера, закладки и открытые вкладки;</li>
+            <li>файлы cookie и данные автозаполнения;</li>
+            <li>содержимое ваших переписок, комментариев и сообщений;</li>
+            <li>любые данные с других сайтов: расширение запускается только на <code>youtube.com</code>.</li>
           </ul>
-          <p>Чтобы решить, что скрыть, расширение читает на странице YouTube названия видео, имена каналов и служебные метки (например, метку YouTube «ИИ»). Эта проверка выполняется прямо в вашем браузере, и эти данные никуда не отправляются.</p>
+          <p>Чтобы решить, что скрыть и какие бейджи показать, расширение читает на странице YouTube карточки видео и метаданные страницы: названия видео, имена каналов и служебные метки (например, метку YouTube «ИИ»). Эта проверка выполняется прямо в вашем браузере, и эти данные никуда не отправляются.</p>
         </div>
         <div data-lang="en">
+          <p>The extension does not collect personally identifiable information or authentication data. There is no Google sign-in, and your profile is not linked to your Google account in any way. We do not collect:</p>
           <ul>
-            <li>Your YouTube watch history or the list of videos you opened.</li>
-            <li>Your browsing history, bookmarks or open tabs.</li>
-            <li>Cookies, passwords or autofill data.</li>
-            <li>The content of your messages, comments or conversations.</li>
-            <li>Any data from other websites: the extension only runs on <code>youtube.com</code>.</li>
+            <li>your name, email address, phone number or any other personal data;</li>
+            <li>passwords, credentials or tokens for third-party services, including Google;</li>
+            <li>your YouTube watch history or the list of videos you opened;</li>
+            <li>your browsing history, bookmarks or open tabs;</li>
+            <li>cookies or autofill data;</li>
+            <li>the content of your messages, comments or conversations;</li>
+            <li>any data from other websites: the extension only runs on <code>youtube.com</code>.</li>
           </ul>
-          <p>To decide what to hide, the extension reads video titles, channel names and service labels (such as YouTube’s “AI” label) on the YouTube page. This check happens entirely inside your browser, and this data is not sent anywhere.</p>
+          <p>To decide what to hide and which badges to show, the extension reads video cards and page metadata on YouTube: video titles, channel names and service labels (such as YouTube’s “AI” label). This check happens entirely inside your browser, and this data is not sent anywhere.</p>
         </div>
       </section>
 
@@ -91,9 +97,9 @@
             <li>локальная копия общей базы ИИ-каналов, которая обновляется примерно раз в 3 часа;</li>
             <li>счётчик скрытых роликов и сэкономленного времени;</li>
             <li>язык интерфейса;</li>
-            <li>если вы вошли в аккаунт — токен сеанса, чтобы не вводить данные заново.</li>
+            <li>если вы активировали анонимный профиль — секретный ключ (<code>as_...</code>), публичный ID (<code>AS-XXXXXX</code>), токен сеанса и копия ваших личных списков.</li>
           </ul>
-          <p>Эти данные не покидают ваш браузер, кроме случаев, описанных в разделе 3: например, у PRO-пользователей копия настроек категорий, Стерильного режима и «Рентгена» дополнительно сохраняется в аккаунте. Удаление расширения полностью стирает локальные данные.</p>
+          <p>Секретный ключ дополнительно сохраняется в <code>chrome.storage.sync</code>, чтобы Chrome сам перенёс его на другие ваши устройства, где включена синхронизация браузера. Эту синхронизацию выполняет Chrome — мы не получаем к ней доступа. Остальные данные не покидают ваш браузер, кроме случаев, описанных в разделе 3. Удаление расширения полностью стирает его локальные данные, включая ключ на этом устройстве.</p>
         </div>
         <div data-lang="en">
           <p>The browser’s local storage, <code>chrome.storage.local</code>, keeps:</p>
@@ -103,9 +109,9 @@
             <li>a local copy of the shared AI channel database, refreshed about every 3 hours;</li>
             <li>the counter of hidden videos and time saved;</li>
             <li>your interface language;</li>
-            <li>if you are signed in, a session token so you don’t have to sign in again.</li>
+            <li>if you activated an anonymous profile, your secret key (<code>as_...</code>), public ID (<code>AS-XXXXXX</code>), session token and a copy of your personal lists.</li>
           </ul>
-          <p>This data does not leave your browser except as described in section 3: for example, PRO users also have a copy of their category, Strict Mode and X-Ray settings saved to their account. Uninstalling the extension erases the local data completely.</p>
+          <p>The secret key is also saved to <code>chrome.storage.sync</code> so that Chrome can carry it over to your other devices where browser sync is turned on. This sync is performed by Chrome — we have no access to it. All other data stays in your browser except as described in section 3. Uninstalling the extension erases its local data completely, including the key on that device.</p>
         </div>
       </section>
 
@@ -114,27 +120,27 @@
         <div data-lang="ru">
           <p>Сервер расширения работает на платформе Supabase. Данные попадают туда только в ответ на ваши действия.</p>
           <ul>
-            <li><strong>Без входа в аккаунт</strong> персональные данные на сервер не отправляются. Расширение только читает общую публичную базу ИИ-каналов. Как и при любом веб-запросе, инфраструктура хостинга может технически фиксировать IP-адрес в служебных журналах; мы не используем его, чтобы вас идентифицировать.</li>
-            <li><strong>Если вы добровольно вошли через Google</strong>, сохраняются ваш email и идентификатор аккаунта. Они нужны для защиты от накрутки жалоб, учёта репутации (опыт и страйки), статуса тарифа и облачной синхронизации личных чёрного и белого списков.</li>
-            <li><strong>Если у вас активен PRO</strong>, в аккаунте также сохраняются настройки категорий, Стерильного режима и режима «Рентген», чтобы они синхронизировались между вашими устройствами. Выбранные темы, стоп-слова и остальные переключатели остаются только на устройстве.</li>
-            <li><strong>При отправке жалобы</strong> сохраняются ID видео или канала, его название, выбранные категории и то, откуда отправлена жалоба (обычное видео или Shorts).</li>
-            <li><strong>Если вы добровольно привязали Telegram-бота</strong>, сохраняются ваш числовой <code>telegram_id</code> и username. Они нужны для доступа к голосованию по жалобам и к профилю в боте.</li>
+            <li><strong>Без профиля</strong> базовая фильтрация работает полностью, и персональные данные на сервер не отправляются. Расширение только читает общую публичную базу ИИ-каналов. Как и при любом веб-запросе, инфраструктура хостинга может технически фиксировать IP-адрес в служебных журналах; мы не используем его, чтобы вас идентифицировать.</li>
+            <li><strong>Если вы по желанию активируете анонимный профиль</strong> (в 1 клик, без почты и паролей), генерируются случайный секретный ключ (<code>as_...</code>) и короткий публичный ID (<code>AS-XXXXXX</code>). Сам ключ хранится только в вашем браузере, а на сервере хранится лишь его односторонний солёный хеш SHA-256 — восстановить ключ по хешу невозможно. К профилю привязаны только публичный ID, репутация (опыт, сила голоса и страйки), статус тарифа, личные чёрный и белый списки для синхронизации и дата последней активности.</li>
+            <li><strong>Защита от спама без хранения IP.</strong> При создании нового профиля сервер временно вычисляет односторонний солёный хеш IP-адреса, чтобы ограничить частоту регистраций (не более 2 профилей за 24 часа). Сам IP-адрес не сохраняется в нашей базе данных, а хеш автоматически удаляется в течение 48 часов.</li>
+            <li><strong>Если у вас активен PRO</strong>, в профиле также сохраняются настройки категорий, Стерильного режима и режима «Рентген», чтобы они синхронизировались между вашими устройствами. Выбранные темы, стоп-слова и остальные переключатели остаются только на устройстве.</li>
+            <li><strong>При отправке жалобы</strong> на сервер передаются только публичные данные YouTube: ID видео или канала (и связанного канала), его название, выбранные категории ИИ-слопа и то, откуда отправлена жалоба (обычное видео или Shorts).</li>
+            <li><strong>Если вы сами привязали Telegram-бота <code>@AntiSlopModBot</code></strong>, на сервере сохраняются ваш числовой <code>telegram_id</code> и <code>@username</code> — исключительно для голосования по жалобам, отображения вашей статистики и восстановления секретного ключа командой <code>/mykey</code>.</li>
             <li><strong>Если вы добровольно отправляете сообщение о баге или идею через Telegram-бота</strong>, на сервере сохраняются текст обращения, ваш <code>telegram_id</code> и username — они нужны для обработки запроса, ответа вам и защиты от спама (лимитов и блокировок).</li>
           </ul>
         </div>
         <div data-lang="en">
           <p>The extension’s server runs on Supabase. Data only reaches it in response to your actions.</p>
           <ul>
-            <li><strong>If you don’t sign in</strong>, no personal data is sent to the server. The extension only reads the shared public database of AI channels. As with any web request, the hosting infrastructure may technically record an IP address in service logs; we do not use it to identify you.</li>
-            <li><strong>If you choose to sign in with Google</strong>, your email and account ID are stored. They are used to prevent report abuse, track reputation (XP and strikes), manage your plan status and sync your personal blacklist and whitelist across devices.</li>
-            <li><strong>If you have PRO active</strong>, your category, Strict Mode and X-Ray settings are also saved to your account so they sync across your devices. Your selected topics, custom keywords and other switches stay on your device only.</li>
-            <li><strong>When you submit a report</strong>, the video or channel ID, its title, the categories you selected and where the report came from (a regular video or Shorts) are stored.</li>
-            <li><strong>If you choose to link the Telegram bot</strong>, your numeric <code>telegram_id</code> and username are stored. They give you access to voting on reports and to your profile in the bot.</li>
+            <li><strong>Without a profile</strong>, core filtering works fully and no personal data is sent to the server. The extension only reads the shared public database of AI channels. As with any web request, the hosting infrastructure may technically record an IP address in service logs; we do not use it to identify you.</li>
+            <li><strong>If you choose to activate an anonymous profile</strong> (one click, no email or password), a random secret key (<code>as_...</code>) and a short public ID (<code>AS-XXXXXX</code>) are generated. The key itself is stored only in your browser; the server stores only a one-way salted SHA-256 hash of it, and the key cannot be recovered from the hash. The profile holds only your public ID, reputation (XP, vote weight and strikes), plan status, personal blacklist and whitelist for syncing, and the date of your last activity.</li>
+            <li><strong>Anti-spam protection without storing IPs.</strong> When a new profile is created, the server temporarily computes a one-way salted hash of the IP address to rate-limit sign-ups (at most 2 profiles per 24 hours). The IP address itself is not stored in our database, and the hash is automatically deleted within 48 hours.</li>
+            <li><strong>If you have PRO active</strong>, your category, Strict Mode and X-Ray settings are also saved to your profile so they sync across your devices. Your selected topics, custom keywords and other switches stay on your device only.</li>
+            <li><strong>When you submit a report</strong>, only public YouTube data is sent: the video or channel ID (and the related channel), its title, the AI slop categories you selected and where the report came from (a regular video or Shorts).</li>
+            <li><strong>If you choose to link the Telegram bot <code>@AntiSlopModBot</code></strong>, your numeric <code>telegram_id</code> and <code>@username</code> are stored — solely for voting on reports, showing your stats and recovering your secret key with the <code>/mykey</code> command.</li>
             <li><strong>If you voluntarily submit a bug report or feature idea via our Telegram bot</strong>, your message text, <code>telegram_id</code>, and username are stored on the server to process your request, reply to you, and enforce anti-spam limits.</li>
           </ul>
-          <p class="legal__note">The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
         </div>
-        <p class="legal__note" data-lang="ru">Использование информации, полученной через API Google, соответствует Правилам использования пользовательских данных Chrome Web Store, включая требования об ограниченном использовании (Limited Use).</p>
       </section>
 
       <section class="legal__section">
@@ -145,7 +151,7 @@
             <li>Мы не передаём данные рекламным сетям и не показываем рекламу.</li>
             <li>Мы не используем ваши данные для обучения моделей ИИ.</li>
             <li>Мы не видим и не храним данные банковских карт: при оплате PRO платежи обрабатывают сторонние платёжные сервисы.</li>
-            <li>Данные обрабатываются только инфраструктурой, без которой расширение не работает: Supabase (база данных и вход через Google) и Telegram Bot API (модерация жалоб и бот).</li>
+            <li>Данные обрабатываются только инфраструктурой, без которой расширение не работает: Supabase (база данных и анонимные профили) и Telegram Bot API (модерация жалоб и бот).</li>
           </ul>
         </div>
         <div data-lang="en">
@@ -154,7 +160,7 @@
             <li>We do not share data with advertising networks and we do not show ads.</li>
             <li>We do not use your data to train AI models.</li>
             <li>We never see or store your card details: PRO payments are processed by third-party payment providers.</li>
-            <li>Data is processed only by the infrastructure the extension needs to work: Supabase (database and Google sign-in) and the Telegram Bot API (report moderation and the bot).</li>
+            <li>Data is processed only by the infrastructure the extension needs to work: Supabase (database and anonymous profiles) and the Telegram Bot API (report moderation and the bot).</li>
           </ul>
         </div>
       </section>
@@ -162,13 +168,13 @@
       <section class="legal__section">
         <h2><span class="legal__num">05</span><span data-lang="ru">Удаление данных и контакты</span><span data-lang="en">Data deletion and contact</span></h2>
         <div data-lang="ru">
-          <p>Вы можете в любой момент запросить полное удаление аккаунта: email, личных списков, сохранённых настроек PRO, истории жалоб, отправленных обращений в поддержку и привязки Telegram. Напишите нам на <a href="#" data-link="email"></a> с адреса, которым входили, — мы удалим данные и подтвердим это ответным письмом.</p>
-          <p>Локальные данные удаляются вместе с расширением. Выйти из аккаунта можно в любой момент в меню расширения.</p>
+          <p>Вы можете в любой момент запросить полное удаление анонимного профиля: публичного ID, хеша ключа, репутации, личных списков, сохранённых настроек PRO, истории жалоб, отправленных обращений в поддержку и привязки Telegram. Напишите нам на <a href="#" data-link="email"></a> или в Telegram-бот и укажите свой публичный ID (<code>AS-XXXXXX</code>) со вкладки «Профиль» в меню расширения — мы удалим данные и подтвердим это ответным сообщением.</p>
+          <p>Локальные данные и секретный ключ на устройстве удаляются вместе с расширением. Мы не храним сам ключ, поэтому без сохранённого ключа или привязанного Telegram восстановить профиль невозможно.</p>
           <p>Если мы изменим эту политику, новая версия появится на этой странице с новой датой обновления.</p>
         </div>
         <div data-lang="en">
-          <p>You can request full deletion of your account at any time, including your email, personal lists, saved PRO settings, report history, feedback messages sent to support and Telegram link. Email us at <a href="#" data-link="email"></a> from the address you signed in with, and we will delete your data and confirm by reply.</p>
-          <p>Local data is removed together with the extension. You can sign out at any time from the extension popup.</p>
+          <p>You can request full deletion of your anonymous profile at any time, including your public ID, key hash, reputation, personal lists, saved PRO settings, report history, feedback messages sent to support and Telegram link. Email us at <a href="#" data-link="email"></a> or message the Telegram bot with your public ID (<code>AS-XXXXXX</code>) from the Profile tab of the extension popup, and we will delete your data and confirm by reply.</p>
+          <p>Local data and the secret key on your device are removed together with the extension. We never store the key itself, so without a saved key or a linked Telegram account the profile cannot be restored.</p>
           <p>If we change this policy, the new version will appear on this page with a new update date.</p>
         </div>
       </section>
